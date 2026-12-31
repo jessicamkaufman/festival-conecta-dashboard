@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrículas ao vivo · Festival Conecta InovaPro (instituição fictícia)</title>
+  <meta name="description" content="Dashboard de demonstração com matrículas de um evento fictício. Todos os dados são sintéticos e a atualização ao vivo é simulada.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jessicamkaufman.github.io/festival-conecta-dashboard/">
+  <meta property="og:title" content="Festival Conecta · Matrículas ao vivo (demonstração)">
+  <meta property="og:description" content="Dashboard de portfólio com filtros cruzados, mapa e exportação para Excel. Empresa fictícia, dados sintéticos e atualização simulada.">
+  <meta property="og:image" content="https://jessicamkaufman.github.io/festival-conecta-dashboard/docs/capturas/00-capa-linkedin.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2880">
+  <meta property="og:image:height" content="1508">
+  <meta property="og:image:alt" content="Painel Festival Conecta com indicadores, matrículas por dia e por hora e filtros">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo-inovapro.png" type="image/png">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+  <header class="topo">
+    <button type="button" class="menu-btn" id="menu-btn" aria-controls="lateral" aria-expanded="false" aria-label="Abrir filtros">☰</button>
+    <img src="assets/logo-inovapro.png" alt="InovaPro">
+    <div class="topo__t">
+      <h1>Festival Conecta · Matrículas</h1>
+      <p id="periodo"></p>
+    </div>
+    <div class="vivo">
+      <span class="vivo__selo" id="selo-vivo"><i></i><b>Ao vivo</b></span>
+      <span class="vivo__demo" title="As novas matrículas são sorteadas neste navegador. Não há conexão com banco de dados.">Demonstração: dados simulados</span>
+      <span class="vivo__hora">Atualizado às <b id="hora"></b></span>
+      <label>a cada
+        <select id="intervalo">
+          <option value="4">4 s</option>
+          <option value="15">15 s</option>
+          <option value="60">1 min</option>
+          <option value="0">pausado</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="corpo">
+    <aside class="lateral" id="lateral" aria-label="Filtros">
+      <div class="lateral__h"><h2>Filtros</h2><button type="button" id="limpar" class="link" hidden>Limpar todos</button></div>
+      <div id="filtros"></div>
+    </aside>
+
+    <main>
+      <div class="chips" id="chips"></div>
+      <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+      <div class="abas-linha">
+        <nav class="abas" role="tablist" id="abas">
+          <button type="button" role="tab" data-aba="geral">Visão geral</button>
+          <button type="button" role="tab" data-aba="unidades">Unidades e cursos</button>
+          <button type="button" role="tab" data-aba="mapa">Mapa</button>
+          <button type="button" role="tab" data-aba="dados">Dados</button>
+        </nav>
+        <button type="button" class="btn" id="baixar" title="Uma linha por matrícula, conforme os filtros escolhidos">Baixar matrículas em Excel</button>
+      </div>
+
+      <div id="aba-geral" class="painel" role="tabpanel">
+        <article class="bloco bloco--l8"><h3>Matrículas por dia</h3><div id="g-dia"></div></article>
+        <article class="bloco bloco--l4"><h3>Chegando agora <small>simulação</small></h3><ul class="feed" id="feed" aria-live="off"></ul></article>
+        <article class="bloco bloco--l12"><h3>Hoje, hora a hora</h3><div id="g-hora"></div></article>
+        <article class="bloco bloco--l4 bloco--igual"><h3>Por frente</h3><div id="g-frente"></div></article>
+        <article class="bloco bloco--l4 bloco--igual"><h3>Por turno</h3><div id="g-turno"></div></article>
+        <article class="bloco bloco--l4 bloco--igual"><h3>Por modalidade</h3><div id="g-modalidade"></div></article>
+        <article class="bloco bloco--l4 bloco--igual"><h3>Por segmento</h3><div id="g-segmento"></div></article>
+        <article class="bloco bloco--l4 bloco--igual"><h3>Por tipo de curso</h3><div id="g-tipo"></div></article>
+        <article class="bloco bloco--l4 bloco--igual"><h3>Por tipo de contrato</h3><div id="g-contrato"></div></article>
+      </div>
+
+      <div id="aba-unidades" class="painel" role="tabpanel" hidden>
+        <article class="bloco bloco--l6 bloco--igual"><h3>Matrículas por unidade <small>e ocupação das vagas</small></h3><div id="g-unidade"></div></article>
+        <article class="bloco bloco--l6 bloco--igual"><h3>Top 20 cursos</h3><div id="leg-tipo" class="legenda"></div><div id="g-curso"></div></article>
+      </div>
+
+      <div id="aba-mapa" class="painel" role="tabpanel" hidden>
+        <article class="bloco bloco--l6 bloco--igual"><h3>Matrículas por município <small>Minas Gerais · clique para filtrar</small></h3><div id="g-mapa"></div><div id="leg-mapa" class="escala"></div></article>
+        <article class="bloco bloco--l6 bloco--igual"><h3>Maiores municípios</h3><div id="g-cidade"></div></article>
+      </div>
+
+      <div id="aba-dados" class="painel" role="tabpanel" hidden>
+        <article class="bloco bloco--l12">
+          <h3>Base filtrada <small id="total-linhas"></small></h3>
+          <div class="rolagem" id="tabela"></div>
+          <div class="paginas" id="paginas"></div>
+        </article>
+      </div>
+
+      <footer>Amostra para portfólio · InovaPro é uma instituição fictícia · Todos os dados são sintéticos e a atualização ao vivo é simulada.</footer>
+    </main>
+  </div>
+
+  <div id="dica" class="dica" hidden></div>
+  <noscript><p>Este painel precisa de JavaScript.</p></noscript>
+
+  <script src="js/mapa-mg.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/xlsx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
